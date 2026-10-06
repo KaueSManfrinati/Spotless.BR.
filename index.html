@@ -211,6 +211,8 @@ nav.links a:hover::after{width:100%}
 }
 .q-item:hover{transform:translateY(-3px);background:var(--navy);color:#fff}
 .q-item:active{transform:translateY(2px)}
+.q-item.soon,.q-item.soon:hover{opacity:.6;cursor:default;border-style:dashed;background:var(--paper);color:var(--navy);transform:none;box-shadow:none}
+.q-item .soon-tag{margin-left:auto;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:999px;font-size:.58rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;white-space:nowrap}
 .q-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .q-note{text-align:center;font-size:.8rem;color:#6b779c;margin-top:16px}
 
@@ -379,6 +381,67 @@ footer.site{background:var(--navy-deep);color:#B9C6E4;padding:56px 0 26px;font-s
 .wa-float svg{width:26px;height:26px;fill:#08351B}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 
+
+/* ===== Esteira de higienização ===== */
+.line{
+  max-width:980px;margin:0 auto 18px;background:var(--navy);
+  border:4px solid var(--ink);border-radius:26px;overflow:hidden;
+  box-shadow:0 14px 0 rgba(19,42,85,.18),0 30px 60px rgba(19,42,85,.18);
+}
+.line-top{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:13px 20px;background:var(--navy-deep);border-bottom:3px solid var(--gold);
+}
+.line-title{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--gold-light);font-size:.95rem}
+.line-obj{
+  background:var(--red);color:#fff;border:2px solid var(--paper);border-radius:999px;
+  padding:5px 14px;font-weight:900;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.line-stage svg{display:block;width:100%;height:auto}
+.line-steps{
+  list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  padding:16px 18px 8px;background:var(--navy-deep);border-top:3px solid var(--gold);
+}
+.line-steps li{
+  display:flex;align-items:center;gap:10px;color:#8FA2CF;font-size:.76rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.06em;transition:color .3s;cursor:pointer;
+}
+.line-steps .dot{
+  flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-family:'Anton',sans-serif;font-size:.95rem;border:2px solid #4A619A;color:#8FA2CF;transition:all .3s;
+}
+.line-steps li.on{color:#fff}
+.line-steps li.on .dot{background:var(--gold);border-color:var(--gold-light);color:var(--ink);box-shadow:0 0 0 5px rgba(230,195,106,.25)}
+.line-steps li.done{color:#C9D4EC}
+.line-steps li.done .dot{background:#25D366;border-color:#25D366;color:#08351B}
+.line-cap{background:var(--navy-deep);color:#DCE4F5;text-align:center;padding:6px 20px 18px;font-size:.98rem;min-height:3.6em}
+.line-hint{text-align:center;font-weight:800;color:var(--navy);margin:0 0 34px;font-size:.92rem}
+.bug .wob{transform-box:fill-box;transform-origin:center;animation:wob .9s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.1)}}
+
+/* cards viram seletores da esteira */
+.svc[data-obj]{cursor:pointer}
+.svc .now{
+  position:absolute;top:-14px;left:14px;background:var(--gold);color:var(--ink);
+  font-size:.6rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
+  padding:5px 11px;border-radius:999px;border:2px solid var(--ink);
+  opacity:0;transform:translateY(6px) translateZ(40px);transition:opacity .25s,transform .25s;
+}
+.svc.active,.svc.active:hover{border-color:var(--gold);box-shadow:0 8px 0 var(--red),0 22px 40px rgba(19,42,85,.18)}
+.svc.active .now{opacity:1;transform:translateY(0) translateZ(40px)}
+.svc.active .ico{background:linear-gradient(160deg,var(--red-hot),var(--red))}
+
+@media (max-width:700px){
+  .line{border-radius:18px;border-width:3px}
+  .line-top{padding:10px 14px}
+  .line-title{font-size:.72rem;white-space:nowrap}
+  .line-obj{font-size:.58rem;padding:4px 10px;white-space:nowrap}
+  .line-steps{grid-template-columns:repeat(2,1fr);gap:10px;padding:14px 14px 6px}
+  .line-steps li{font-size:.68rem}
+  .line-cap{font-size:.9rem;padding:6px 14px 14px}
+  #lineCloud text{display:none}
+}
+
 /* Responsivo */
 @media (max-width:980px){
   .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:60px;padding-bottom:76px}
@@ -408,7 +471,7 @@ footer.site{background:var(--navy-deep);color:#B9C6E4;padding:56px 0 26px;font-s
 </head>
 <body>
 
-<div class="topbar">★ <b>Hoje tem agenda aberta:</b> garanta seu horário e receba a visita na sua casa ★</div>
+<div class="topbar">★ <b>Agenda aberta:</b> garanta seu horário e receba a visita na sua casa ★</div>
 
 <header class="nav" id="nav">
   <div class="nav-inner">
@@ -417,10 +480,10 @@ footer.site{background:var(--navy-deep);color:#B9C6E4;padding:56px 0 26px;font-s
       <span class="name">Spotless Service<small>Higienização de Estofados</small></span>
     </a>
     <nav class="links" id="menu">
-      <a href="#orcamento">Orçamento</a>
       <a href="#servicos">Serviços</a>
-      <a href="#resultado">Antes e Depois</a>
       <a href="#processo">Como funciona</a>
+      <a href="#resultado">Antes e Depois</a>
+      <a href="#orcamento">Orçamento</a>
       <a href="#faq">Dúvidas</a>
     </nav>
     <a class="btn btn-wa nav-cta" href="#" data-wa="Olá! Quero agendar uma higienização.">
@@ -446,7 +509,7 @@ footer.site{background:var(--navy-deep);color:#B9C6E4;padding:56px 0 26px;font-s
         <a class="btn btn-ghost" href="#resultado">Ver a transformação</a>
       </div>
       <div class="hero-proof">
-        <div class="hp"><strong data-count="500">0</strong><span>Estofados renovados</span></div>
+        <div class="hp"><strong>4 a 8h</strong><span>Para secar</span></div>
         <div class="hp"><strong data-count="100">0</strong><span>% de garantia</span></div>
         <div class="hp"><strong data-count="30">0</strong><span>Seg. para orçar</span></div>
       </div>
@@ -465,38 +528,10 @@ footer.site{background:var(--navy-deep);color:#B9C6E4;padding:56px 0 26px;font-s
 </section>
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>★ Sofás</span><span>★ Colchões</span><span>★ Cadeiras</span><span>★ Bancos de carro</span><span>★ Tapetes</span><span>★ Poltronas</span><span>★ Impermeabilização</span>
-    <span>★ Sofás</span><span>★ Colchões</span><span>★ Cadeiras</span><span>★ Bancos de carro</span><span>★ Tapetes</span><span>★ Poltronas</span><span>★ Impermeabilização</span>
+    <span>★ Sofás</span><span>★ Colchões</span><span>★ Cadeiras</span><span>★ Bancos de carro</span><span>★ Poltronas</span><span>★ Impermeabilização</span>
+    <span>★ Sofás</span><span>★ Colchões</span><span>★ Cadeiras</span><span>★ Bancos de carro</span><span>★ Poltronas</span><span>★ Impermeabilização</span>
   </div>
 </div>
-
-<!-- ORÇAMENTO INTERATIVO -->
-<section class="section quoter" id="orcamento">
-  <div class="wrap">
-    <div class="quoter-box reveal">
-      <h2 class="display">Orçamento em <em>30 segundos</em></h2>
-      <p>Toque no item que você quer limpar e caia direto no nosso WhatsApp com a mensagem prontinha. Você só aperta enviar.</p>
-      <div class="q-items" id="qItems">
-        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um sofá de 2 lugares. Pode me passar o valor?"><span class="emo">🛋️</span>Sofá 2 lugares<span class="arrow">➤</span></a>
-        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um sofá de 3 lugares. Pode me passar o valor?"><span class="emo">🛋️</span>Sofá 3 lugares<span class="arrow">➤</span></a>
-        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um sofá retrátil. Pode me passar o valor?"><span class="emo">🛋️</span>Sofá retrátil<span class="arrow">➤</span></a>
-        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um colchão de casal. Pode me passar o valor?"><span class="emo">🛏️</span>Colchão casal<span class="arrow">➤</span></a>
-        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um colchão de solteiro. Pode me passar o valor?"><span class="emo">🛏️</span>Colchão solteiro<span class="arrow">➤</span></a>
-        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar uma poltrona. Pode me passar o valor?"><span class="emo">💺</span>Poltrona<span class="arrow">➤</span></a>
-        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar minhas cadeiras. Pode me passar o valor?"><span class="emo">🪑</span>Cadeiras<span class="arrow">➤</span></a>
-        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar os bancos do meu carro. Pode me passar o valor?"><span class="emo">🚗</span>Bancos de carro<span class="arrow">➤</span></a>
-        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um tapete. Pode me passar o valor?"><span class="emo">🧶</span>Tapete<span class="arrow">➤</span></a>
-      </div>
-      <div class="q-row">
-        <a class="btn btn-wa" href="#" data-wa="Olá! Quero um orçamento para outro tipo de estofado.">
-          <svg class="wa-ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.6.1a6.7 6.7 0 01-3.3-2.9c-.2-.4 0-.5.1-.7l.5-.6c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.2 2.2-.4 3.7a11.4 11.4 0 004.4 4.4c1.6.9 2.5 1 3.4.8.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.2-.2z"/></svg>
-          Outro item? Chamar no WhatsApp
-        </a>
-      </div>
-      <p class="q-note">Sem compromisso. Você recebe o valor na hora e decide com calma.</p>
-    </div>
-  </div>
-</section>
 
 <!-- SERVIÇOS -->
 <section class="section" id="servicos">
@@ -504,34 +539,168 @@ footer.site{background:var(--navy-deep);color:#B9C6E4;padding:56px 0 26px;font-s
     <div class="section-head reveal">
       <span class="eyebrow">O que fazemos por você</span>
       <h2 class="display">Tudo que sua família <em>usa todo dia</em></h2>
-      <p>Limpeza profunda com extração profissional. A sujeira sai de dentro do tecido, não só da superfície.</p>
+      <p>Veja na esteira o que acontece com o seu estofado, da sujeira escondida até o tecido limpo e cheiroso.</p>
     </div>
+
+    <div class="line reveal" id="line">
+      <div class="line-top">
+        <span class="line-title">★ Linha Spotless</span>
+        <span class="line-obj" id="lineObj">Sofás e poltronas</span>
+      </div>
+      <div class="line-stage">
+        <svg id="lineSvg" viewBox="0 0 960 460" role="img" aria-label="Esteira Spotless: o estofado recebe bactérias, passa pela extração, pela higienização e sai limpo">
+          <defs>
+            <linearGradient id="lineBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A55A4"/><stop offset=".85" stop-color="#1E3F7D"/></linearGradient>
+            <pattern id="lineDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#ffffff" fill-opacity=".08"/></pattern>
+            <pattern id="beltPat" width="28" height="22" patternUnits="userSpaceOnUse"><rect width="28" height="22" fill="#0B1B3E"/><path d="M4 22 L18 0" stroke="#33508A" stroke-width="7"/></pattern>
+            <clipPath id="lineClip" clipPathUnits="userSpaceOnUse"><rect id="lineClipRect" x="-3000" y="-3000" width="6000" height="6000"/></clipPath>
+          </defs>
+          <rect width="960" height="460" fill="url(#lineBg)"/>
+          <rect width="960" height="460" fill="url(#lineDots)"/>
+          <rect y="402" width="960" height="58" fill="#0F2350"/>
+
+          <g id="lineCloud" opacity="0" transform="translate(150 190)">
+            <circle r="42" fill="#6CC24A" fill-opacity=".22"/>
+            <circle cx="-36" cy="12" r="27" fill="#6CC24A" fill-opacity=".18"/>
+            <circle cx="36" cy="14" r="29" fill="#6CC24A" fill-opacity=".18"/>
+            <text y="78" text-anchor="middle" fill="#A6E37F" font-family="Archivo, sans-serif" font-weight="800" font-size="13" letter-spacing="2">ÁCAROS · FUNGOS · BACTÉRIAS</text>
+          </g>
+
+          <!-- esteira -->
+          <rect x="30" y="380" width="900" height="22" rx="11" fill="url(#beltPat)" stroke="#132A55" stroke-width="4"/>
+          <circle cx="42" cy="391" r="13" fill="#C9D4EC" stroke="#132A55" stroke-width="4"/>
+          <circle cx="918" cy="391" r="13" fill="#C9D4EC" stroke="#132A55" stroke-width="4"/>
+          <g fill="#132A55"><rect x="96" y="402" width="16" height="44"/><rect x="472" y="402" width="16" height="44"/><rect x="848" y="402" width="16" height="44"/></g>
+
+          <g id="lineObjs"></g>
+          <g id="lineSteam"></g>
+
+          <!-- trilho e aspirador -->
+          <rect x="20" y="34" width="920" height="16" rx="8" fill="#C89B3C" stroke="#132A55" stroke-width="3"/>
+          <g fill="#132A55"><circle cx="50" cy="42" r="2.5"/><circle cx="120" cy="42" r="2.5"/><circle cx="190" cy="42" r="2.5"/><circle cx="260" cy="42" r="2.5"/><circle cx="330" cy="42" r="2.5"/><circle cx="400" cy="42" r="2.5"/><circle cx="470" cy="42" r="2.5"/><circle cx="540" cy="42" r="2.5"/><circle cx="610" cy="42" r="2.5"/><circle cx="680" cy="42" r="2.5"/><circle cx="750" cy="42" r="2.5"/><circle cx="820" cy="42" r="2.5"/><circle cx="890" cy="42" r="2.5"/></g>
+          <g id="lineCarr" transform="translate(850 0)">
+            <rect id="linePipe" x="-9" y="88" width="18" height="18" fill="#C9D4EC" stroke="#132A55" stroke-width="3"/>
+            <circle cx="-22" cy="44" r="8" fill="#132A55"/><circle cx="22" cy="44" r="8" fill="#132A55"/>
+            <rect x="-48" y="50" width="96" height="40" rx="14" fill="#D42B2B" stroke="#132A55" stroke-width="3"/>
+            <rect x="-46.5" y="63" width="93" height="12" fill="#E6C36A"/>
+            <text x="0" y="72.6" text-anchor="middle" font-family="Anton, sans-serif" font-size="10" letter-spacing="1.5" fill="#132A55">SPOTLESS</text>
+            <g id="lineNoz" transform="translate(0 128)">
+              <g id="lineSuck" opacity="0" stroke="#E6C36A" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round" fill="none">
+                <path d="M-28 64 L-18 10"/><path d="M0 68 L0 10"/><path d="M28 64 L18 10"/>
+              </g>
+              <path d="M-14 -22 H14 L46 -2 Q48 3 42 4 H-42 Q-48 3 -46 -2 Z" fill="#1E3F7D" stroke="#132A55" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="-38" y="-9" width="76" height="5" rx="2" fill="#E6C36A"/>
+            </g>
+          </g>
+
+          <g id="lineBadge" opacity="0">
+            <rect x="-88" y="-20" width="176" height="40" rx="20" fill="#E6C36A" stroke="#132A55" stroke-width="3"/>
+            <text y="7.5" text-anchor="middle" font-family="Anton, sans-serif" font-size="18" letter-spacing="1.5" fill="#132A55">✓ HIGIENIZADO</text>
+          </g>
+          <rect id="lineFlash" width="960" height="460" fill="#FDFAF1" opacity="0" pointer-events="none"/>
+        </svg>
+      </div>
+      <ol class="line-steps" id="lineSteps">
+        <li data-step="infect"><span class="dot">1</span>Sujeira escondida</li>
+        <li data-step="vac"><span class="dot">2</span>Extração</li>
+        <li data-step="steam"><span class="dot">3</span>Higienização</li>
+        <li data-step="shine"><span class="dot">4</span>Pronto pra usar</li>
+      </ol>
+      <p class="line-cap" id="lineCap">Seu sofá chega do jeito que está no dia a dia.</p>
+    </div>
+    <p class="line-hint reveal">Toque em um item abaixo para colocar ele na esteira 👇</p>
+
     <div class="services-grid">
-      <article class="svc reveal tilt">
+      <article class="svc reveal tilt active" data-obj="sofa" role="button" tabindex="0" aria-pressed="true" aria-controls="line">
+        <span class="now">▶ Na esteira</span>
         <span class="tag">Mais pedido</span>
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12V9a3 3 0 013-3h10a3 3 0 013 3v3M3 12a2 2 0 012 2v2h14v-2a2 2 0 014 0v3a2 2 0 01-2 2H3a2 2 0 01-2-2v-3a2 2 0 012-2z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Sofás e poltronas</h3>
         <p>Receba visitas sem vergonha do sofá. Manchas de comida, caneta e pets somem de verdade.</p>
-        <a href="#" class="go" data-wa="Olá! Quero higienizar meu sofá.">Pedir valor →</a>
+        <a href="#" class="go" data-wa="Olá! Quero um orçamento para higienizar meu sofá.">Pedir orçamento</a>
       </article>
-      <article class="svc reveal tilt">
+      <article class="svc reveal tilt" data-obj="colchao" role="button" tabindex="0" aria-pressed="false" aria-controls="line">
+        <span class="now">▶ Na esteira</span>
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M3 13h18M6 9V7m12 2V7" stroke-linecap="round"/></svg></div>
         <h3>Colchões</h3>
         <p>Durma melhor e acorde sem alergia. Eliminamos ácaros, fungos e odores do seu colchão.</p>
-        <a href="#" class="go" data-wa="Olá! Quero higienizar meu colchão.">Pedir valor →</a>
+        <a href="#" class="go" data-wa="Olá! Quero um orçamento para higienizar meu colchão.">Pedir orçamento</a>
       </article>
-      <article class="svc reveal tilt">
+      <article class="svc reveal tilt" data-obj="cadeira" role="button" tabindex="0" aria-pressed="false" aria-controls="line">
+        <span class="now">▶ Na esteira</span>
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 4h8v7H7zM7 11v9M15 11v9M7 15h8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Cadeiras</h3>
         <p>Jantar, escritório ou gamer. Suas cadeiras voltam com cara de loja e sem cheiro de uso.</p>
-        <a href="#" class="go" data-wa="Olá! Quero higienizar minhas cadeiras.">Pedir valor →</a>
+        <a href="#" class="go" data-wa="Olá! Quero um orçamento para higienizar minhas cadeiras.">Pedir orçamento</a>
       </article>
-      <article class="svc reveal tilt">
+      <article class="svc reveal tilt" data-obj="carro" role="button" tabindex="0" aria-pressed="false" aria-controls="line">
+        <span class="now">▶ Na esteira</span>
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 13l2-5a3 3 0 013-2h8a3 3 0 013 2l2 5M3 13v4a1 1 0 001 1h1a2 2 0 004 0h6a2 2 0 004 0h1a1 1 0 001-1v-4z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Bancos de carro</h3>
-        <p>Seu carro por dentro como novo. Bancos, forros e carpete limpos e valorizados na revenda.</p>
-        <a href="#" class="go" data-wa="Olá! Quero higienizar os bancos do meu carro.">Pedir valor →</a>
+        <p>Bancos sem mancha e sem cheiro de mofo. Seu carro mais gostoso de dirigir e valorizado na revenda.</p>
+        <a href="#" class="go" data-wa="Olá! Quero um orçamento para higienizar os bancos do meu carro.">Pedir orçamento</a>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE CONFIAR -->
+<section class="section why" id="confianca">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Seu benefício em primeiro lugar</span>
+      <h2 class="display">Por que <em>confiar</em> na Spotless</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal" data-wa="Olá! Tenho crianças e pets em casa. Quero um orçamento com produtos seguros.">
+        <div class="mark">🐶</div>
+        <div><h3>Seguro para quem você ama</h3><p>Produtos profissionais liberados para crianças, idosos e pets. Sua família pode usar o estofado no mesmo dia, sem risco.</p></div>
+      </div>
+      <div class="why-card reveal d1" data-wa="Olá! Quero um orçamento com garantia de satisfação.">
+        <div class="mark">🛡️</div>
+        <div><h3>Garantia de verdade</h3><p>Não gostou de algum detalhe? A gente volta e refaz sem cobrar nada. O risco é todo nosso, não seu.</p></div>
+      </div>
+      <div class="why-card reveal d2" data-wa="Olá! Quero receber o preço fechado do meu estofado pelo WhatsApp.">
+        <div class="mark">💬</div>
+        <div><h3>Preço fechado antes de começar</h3><p>Você aprova o valor pelo WhatsApp antes de qualquer serviço. Nada de surpresa na hora de pagar.</p></div>
+      </div>
+      <div class="why-card reveal d3" data-wa="Olá! Quero ver fotos de antes e depois dos serviços de vocês.">
+        <div class="mark">📸</div>
+        <div><h3>Você vê o resultado na hora</h3><p>Registramos o antes e depois do seu estofado. Você compara com os próprios olhos e só paga satisfeito.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="section" id="processo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sem complicação</span>
+      <h2 class="display">Do WhatsApp ao sofá <em>cheiroso</em></h2>
+      <p>Você não carrega nada, não espera dias e não tem surpresa no preço.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal" data-wa="Olá! Quero mandar a foto do meu estofado para receber o valor.">
+        <h3>Você chama no WhatsApp</h3>
+        <p>Manda uma foto do estofado e recebe o valor fechado na hora, sem visita de vendedor.</p>
+        <span class="win">Preço na hora</span>
+      </div>
+      <div class="step reveal d1" data-wa="Olá! Quero ver os horários disponíveis para agendar.">
+        <h3>Escolhe o melhor dia</h3>
+        <p>A gente se adapta à sua rotina. Você marca o horário que funciona para a sua casa.</p>
+        <span class="win">Você decide</span>
+      </div>
+      <div class="step reveal d2" data-wa="Olá! Quero agendar o atendimento na minha casa.">
+        <h3>Recebe a equipe em casa</h3>
+        <p>Chegamos com todo o equipamento e fazemos a limpeza profunda na sua frente.</p>
+        <span class="win">Zero esforço</span>
+      </div>
+      <div class="step reveal d3" data-wa="Olá! Quero agendar uma higienização para usar no mesmo dia.">
+        <h3>Usa no mesmo dia</h3>
+        <p>Em poucas horas o estofado seca e sua família já pode aproveitar, limpo e cheiroso.</p>
+        <span class="win">Pronto hoje</span>
+      </div>
     </div>
   </div>
 </section>
@@ -540,9 +709,9 @@ footer.site{background:var(--navy-deep);color:#B9C6E4;padding:56px 0 26px;font-s
 <section class="section proof halftone-light" id="resultado">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow" style="color:var(--gold-light)">Prova real</span>
+      <span class="eyebrow" style="color:var(--gold-light)">Compare você mesmo</span>
       <h2 class="display">Arraste e veja a <em>diferença</em></h2>
-      <p>É esse o resultado que você recebe em casa. Arraste o botão e compare.</p>
+      <p>Do encardido ao vivo de novo. Arraste o botão e veja a diferença que a higienização faz.</p>
     </div>
 
     <div class="ba reveal" id="ba">
@@ -604,96 +773,36 @@ footer.site{background:var(--navy-deep);color:#B9C6E4;padding:56px 0 26px;font-s
   </div>
 </section>
 
-<!-- PROCESSO -->
-<section class="section" id="processo">
+<!-- ORÇAMENTO INTERATIVO -->
+<section class="section quoter" id="orcamento">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Sem complicação</span>
-      <h2 class="display">Do WhatsApp ao sofá <em>cheiroso</em></h2>
-      <p>Você não carrega nada, não espera dias e não tem surpresa no preço.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal" data-wa="Olá! Quero mandar a foto do meu estofado para receber o valor.">
-        <h3>Você chama no WhatsApp</h3>
-        <p>Manda uma foto do estofado e recebe o valor fechado na hora, sem visita de vendedor.</p>
-        <span class="win">Preço na hora</span>
+    <div class="quoter-box reveal">
+      <h2 class="display">Orçamento em <em>30 segundos</em></h2>
+      <p>Toque no item que você quer limpar e caia direto no nosso WhatsApp com a mensagem prontinha. Você só aperta enviar.</p>
+      <div class="q-items" id="qItems">
+        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um sofá de 2 lugares. Pode me passar o valor?"><span class="emo">🛋️</span>Sofá 2 lugares<span class="arrow">➤</span></a>
+        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um sofá de 3 lugares. Pode me passar o valor?"><span class="emo">🛋️</span>Sofá 3 lugares<span class="arrow">➤</span></a>
+        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um sofá retrátil. Pode me passar o valor?"><span class="emo">🛋️</span>Sofá retrátil<span class="arrow">➤</span></a>
+        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um colchão de casal. Pode me passar o valor?"><span class="emo">🛏️</span>Colchão casal<span class="arrow">➤</span></a>
+        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar um colchão de solteiro. Pode me passar o valor?"><span class="emo">🛏️</span>Colchão solteiro<span class="arrow">➤</span></a>
+        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar uma poltrona. Pode me passar o valor?"><span class="emo">💺</span>Poltrona<span class="arrow">➤</span></a>
+        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar minhas cadeiras. Pode me passar o valor?"><span class="emo">🪑</span>Cadeiras<span class="arrow">➤</span></a>
+        <a class="q-item" href="#" data-wa="Olá! Quero um orçamento para higienizar os bancos do meu carro. Pode me passar o valor?"><span class="emo">🚗</span>Bancos de carro<span class="arrow">➤</span></a>
+        <div class="q-item soon" aria-disabled="true"><span class="emo">🧶</span>Tapete<span class="soon-tag">Em breve</span></div>
       </div>
-      <div class="step reveal d1" data-wa="Olá! Quero ver os horários disponíveis para agendar.">
-        <h3>Escolhe o melhor dia</h3>
-        <p>A gente se adapta à sua rotina. Você marca o horário que funciona para a sua casa.</p>
-        <span class="win">Você decide</span>
+      <div class="q-row">
+        <a class="btn btn-wa" href="#" data-wa="Olá! Quero um orçamento para outro tipo de estofado.">
+          <svg class="wa-ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.6.1a6.7 6.7 0 01-3.3-2.9c-.2-.4 0-.5.1-.7l.5-.6c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.2 2.2-.4 3.7a11.4 11.4 0 004.4 4.4c1.6.9 2.5 1 3.4.8.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.2-.2z"/></svg>
+          Outro item? Chamar no WhatsApp
+        </a>
       </div>
-      <div class="step reveal d2" data-wa="Olá! Quero agendar o atendimento na minha casa.">
-        <h3>Recebe a equipe em casa</h3>
-        <p>Chegamos com todo o equipamento e fazemos a limpeza profunda na sua frente.</p>
-        <span class="win">Zero esforço</span>
-      </div>
-      <div class="step reveal d3" data-wa="Olá! Quero agendar uma higienização para usar no mesmo dia.">
-        <h3>Usa no mesmo dia</h3>
-        <p>Em poucas horas o estofado seca e sua família já pode aproveitar, limpo e cheiroso.</p>
-        <span class="win">Pronto hoje</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- POR QUE CONFIAR -->
-<section class="section why" id="confianca">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Seu benefício em primeiro lugar</span>
-      <h2 class="display">Por que tanta gente <em>confia</em> na Spotless</h2>
-    </div>
-    <div class="why-grid">
-      <div class="why-card reveal" data-wa="Olá! Tenho crianças e pets em casa. Quero um orçamento com produtos seguros.">
-        <div class="mark">🐶</div>
-        <div><h3>Seguro para quem você ama</h3><p>Produtos profissionais liberados para crianças, idosos e pets. Sua família pode usar o estofado no mesmo dia, sem risco.</p></div>
-      </div>
-      <div class="why-card reveal d1" data-wa="Olá! Quero um orçamento com garantia de satisfação.">
-        <div class="mark">🛡️</div>
-        <div><h3>Garantia de verdade</h3><p>Não gostou de algum detalhe? A gente volta e refaz sem cobrar nada. O risco é todo nosso, não seu.</p></div>
-      </div>
-      <div class="why-card reveal d2" data-wa="Olá! Quero receber o preço fechado do meu estofado pelo WhatsApp.">
-        <div class="mark">💬</div>
-        <div><h3>Preço fechado antes de começar</h3><p>Você aprova o valor pelo WhatsApp antes de qualquer serviço. Nada de surpresa na hora de pagar.</p></div>
-      </div>
-      <div class="why-card reveal d3" data-wa="Olá! Quero ver fotos de antes e depois dos serviços de vocês.">
-        <div class="mark">📸</div>
-        <div><h3>Você vê o resultado na hora</h3><p>Registramos o antes e depois do seu estofado. Você compara com os próprios olhos e só paga satisfeito.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DEPOIMENTOS -->
-<section class="section" id="depoimentos">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Quem já testou</span>
-      <h2 class="display">Clientes de <em>sofá novo</em></h2>
-    </div>
-    <div class="quotes">
-      <article class="quote reveal">
-        <div class="stars">★★★★★</div>
-        <p>“Meu sofá estava cheio de manchas do meu cachorro. Ficou parecendo novo, sem exagero. E o atendimento foi super educado do início ao fim.”</p>
-        <footer><span class="av">M</span> Mariana S.</footer>
-      </article>
-      <article class="quote reveal d1">
-        <div class="stars">★★★★★</div>
-        <p>“Fizeram o colchão e as cadeiras da sala de jantar. O cheiro de limpeza durou dias. Minha filha parou de espirrar de noite.”</p>
-        <footer><span class="av">C</span> Carlos A.</footer>
-      </article>
-      <article class="quote reveal d2">
-        <div class="stars">★★★★★</div>
-        <p>“Rápidos, pontuais e preço justo. Já indiquei para toda a família. O antes e depois é impressionante de ver ao vivo.”</p>
-        <footer><span class="av">F</span> Fernanda L.</footer>
-      </article>
+      <p class="q-note">Sem compromisso. Você recebe o valor na hora e decide com calma.</p>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="section why" id="faq">
+<section class="section" id="faq">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Pode perguntar</span>
@@ -746,16 +855,17 @@ footer.site{background:var(--navy-deep);color:#B9C6E4;padding:56px 0 26px;font-s
       </div>
       <div>
         <h4>Navegação</h4>
-        <a href="#orcamento">Orçamento rápido</a>
         <a href="#servicos">Serviços</a>
+        <a href="#processo">Como funciona</a>
         <a href="#resultado">Antes e Depois</a>
+        <a href="#orcamento">Orçamento rápido</a>
         <a href="#faq">Dúvidas</a>
       </div>
       <div>
         <h4>Fale com a gente</h4>
         <a href="#" data-wa="Olá! Vim pelo site da Spotless.">WhatsApp: (11) 95038-1524</a>
         <a href="https://instagram.com/spotless.br" target="_blank" rel="noopener">Instagram: @spotless.br</a>
-        <a href="#">Atendemos sua região</a>
+        <span style="display:block;padding:4px 0">Atendimento em domicílio</span>
       </div>
     </div>
     <div class="copy">★ Spotless Service · Higienização de Estofados · Todos os direitos reservados ★</div>
@@ -804,14 +914,14 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll("[data-count]").forEach(el=>{
   const end = +el.dataset.count;
-  if(reduce){ el.textContent = (end===500?"+":"")+end; return; }
+  if(reduce){ el.textContent = end; return; }
   const obs = new IntersectionObserver(entries=>{
     if(!entries[0].isIntersecting) return;
     obs.disconnect();
     const t0 = performance.now(), dur = 1400;
     (function tick(t){
       const p = Math.min(1,(t-t0)/dur), v = Math.round(end * (1-Math.pow(1-p,3)));
-      el.textContent = (end===500?"+":"")+v;
+      el.textContent = v;
       if(p<1) requestAnimationFrame(tick);
     })(t0);
   },{threshold:.5});
@@ -878,6 +988,402 @@ if(!reduce){
 
 /* Fecha o menu mobile ao navegar */
 document.querySelectorAll("#menu a").forEach(a=>a.addEventListener("click",()=>document.getElementById("menu").classList.remove("open")));
+
+/* ===================================================
+   ESTEIRA DE HIGIENIZAÇÃO
+   Os cards da seção "Tudo que sua família usa todo dia"
+   escolhem qual item passa pela esteira.
+=================================================== */
+(function(){
+  const svg = document.getElementById("lineSvg");
+  if(!svg) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const CX = 480, BELT = 380, INK = "#132A55";
+  const PARK = {x:850, y:128};
+  const SPAWN = {x:150, y:190};
+
+  const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const lerp = (a,b,u)=>a+(b-a)*u;
+  const ease = x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  const easeOut = x=>1-Math.pow(1-x,3);
+  const easeIn = x=>x*x*x;
+  const backOut = x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2);
+  const rnd = k=>{const v=Math.sin(k*12.9898+3.1)*43758.5453; return v-Math.floor(v);};
+  const $ = id=>document.getElementById(id);
+  const mk = (tag,attrs={})=>{const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e;};
+
+  /* ---------- desenhos (origem no centro da base, y negativo para cima) ---------- */
+  const dSofa = p=>`
+    <rect x="-150" y="-150" width="300" height="92" rx="18" fill="${p.main}"/>
+    <rect x="-138" y="-140" width="88" height="64" rx="12" fill="${p.light}"/>
+    <rect x="-44" y="-140" width="88" height="64" rx="12" fill="${p.light}"/>
+    <rect x="50" y="-140" width="88" height="64" rx="12" fill="${p.light}"/>
+    <rect x="-108" y="-26" width="14" height="26" fill="${p.leg}"/>
+    <rect x="94" y="-26" width="14" height="26" fill="${p.leg}"/>
+    <rect x="-150" y="-70" width="300" height="46" rx="12" fill="${p.dark}"/>
+    <rect x="-178" y="-114" width="54" height="96" rx="18" fill="${p.mid}"/>
+    <rect x="124" y="-114" width="54" height="96" rx="18" fill="${p.mid}"/>`;
+
+  const dMattress = p=>{
+    let tufts=""; for(let x=-140;x<=140;x+=40) tufts+=`<circle cx="${x}" cy="-58" r="3.5" fill="${p.mid}" stroke="none"/>`;
+    return `
+    <rect x="-170" y="-36" width="340" height="36" rx="6" fill="${p.base}"/>
+    <rect x="-180" y="-98" width="360" height="66" rx="22" fill="${p.main}"/>
+    <path d="M-168 -80 H168" fill="none" stroke="${p.mid}" stroke-width="3"/>
+    ${tufts}
+    <rect x="-166" y="-130" width="112" height="40" rx="18" fill="${p.light}"/>
+    <rect x="-42" y="-130" width="112" height="40" rx="18" fill="${p.light}"/>`;
+  };
+
+  const dChair = p=>`
+    <rect x="-72" y="-250" width="14" height="250" rx="4" fill="${p.frame}"/>
+    <rect x="58" y="-250" width="14" height="250" rx="4" fill="${p.frame}"/>
+    <rect x="-60" y="-240" width="120" height="104" rx="16" fill="${p.main}"/>
+    <g fill="${p.dark}" stroke="none"><circle cx="-26" cy="-210" r="4"/><circle cx="26" cy="-210" r="4"/><circle cx="0" cy="-188" r="4"/><circle cx="-26" cy="-164" r="4"/><circle cx="26" cy="-164" r="4"/></g>
+    <rect x="-80" y="-90" width="14" height="90" rx="4" fill="${p.frame}"/>
+    <rect x="66" y="-90" width="14" height="90" rx="4" fill="${p.frame}"/>
+    <rect x="-90" y="-134" width="180" height="46" rx="14" fill="${p.main}"/>
+    <rect x="-90" y="-102" width="180" height="16" rx="6" fill="${p.dark}"/>`;
+
+  const wheel = x=>`<g transform="translate(${x} -28)"><circle r="28" fill="${INK}"/><circle r="13" fill="#C9D4EC"/><g class="spk"><path d="M0 -11V11M-11 0H11" stroke="${INK}" stroke-width="3"/></g></g>`;
+  const dCar = p=>`
+    <path d="M-118 -86 L-80 -138 Q-76 -142 -70 -142 L64 -142 Q70 -142 74 -138 L122 -86 Z" fill="${p.main}"/>
+    <path d="M-102 -88 L-72 -128 L-14 -128 L-14 -88 Z" fill="${p.glass}"/>
+    <path d="M-2 -88 L-2 -128 L60 -128 L94 -88 Z" fill="${p.glass}"/>
+    <path d="M20 -88 V-114 Q20 -120 27 -120 H35 Q41 -120 41 -113 L44 -88 Z" fill="${p.seat}" stroke-width="2"/>
+    <path d="M-66 -88 V-114 Q-66 -120 -59 -120 H-51 Q-45 -120 -45 -113 L-42 -88 Z" fill="${p.seat}" stroke-width="2"/>
+    <rect x="-205" y="-94" width="410" height="56" rx="24" fill="${p.main}"/>
+    <rect x="-203" y="-72" width="406" height="8" fill="${p.stripe}" stroke="none"/>
+    <path d="M-8 -92 V-42" fill="none" stroke-width="3"/>
+    <rect x="4" y="-84" width="18" height="5" rx="2" fill="${INK}" stroke="none"/>
+    <circle cx="194" cy="-76" r="8" fill="#E6C36A"/>
+    <rect x="-209" y="-84" width="9" height="16" rx="3" fill="#E8403F"/>
+    ${wheel(-120)}${wheel(122)}`;
+
+  const dSeat = p=>`
+    <rect x="-30" y="-276" width="8" height="22" fill="${INK}"/>
+    <rect x="22" y="-276" width="8" height="22" fill="${INK}"/>
+    <rect x="-58" y="-330" width="116" height="62" rx="26" fill="${p.main}"/>
+    <path d="M-96 -250 Q-100 -150 -86 -122 L86 -122 Q100 -150 96 -250 Q92 -262 78 -262 L-78 -262 Q-92 -262 -96 -250 Z" fill="${p.main}"/>
+    <rect x="-32" y="-248" width="64" height="122" rx="12" fill="${p.accent}"/>
+    <rect x="-70" y="-56" width="140" height="32" fill="${INK}"/>
+    <rect x="-110" y="-24" width="220" height="24" rx="8" fill="#6B779C"/>
+    <path d="M-112 -120 L112 -120 Q122 -120 120 -104 L114 -64 Q112 -54 100 -54 L-100 -54 Q-112 -54 -114 -64 L-120 -104 Q-122 -120 -112 -120 Z" fill="${p.main}"/>
+    <rect x="-32" y="-116" width="64" height="58" rx="10" fill="${p.accent}"/>`;
+
+  /* ---------- itens da esteira ---------- */
+  const DIRTY = {main:"#B8A98A",mid:"#A6977A",dark:"#9C8D70",light:"#C4B593",leg:"#6B5B3E"};
+  const DEFS = {
+    sofa:{
+      label:"Sofás e poltronas",
+      enter:"Seu sofá chega do jeito que está no dia a dia.",
+      infect:"Resto de comida, suor e pelo de pet viram casa de ácaros e bactérias. Você não vê, mas eles estão lá.",
+      exit:"Sofá limpo, cheiroso e pronto para receber visita.",
+      work:{draw:dSofa, w:356, h:150, s:1.2,
+        clean:{main:"#D42B2B",mid:"#B82424",dark:"#A81F1F",light:"#E4403F",leg:INK},
+        dirty:DIRTY,
+        stains:[[-95,-112,18,10],[10,-100,22,12],[92,-118,14,8],[-40,-46,24,9],[70,-42,20,8],[-150,-70,10,14]],
+        spots:[[-110,-118],[-10,-112],[88,-120],[-152,-84],[150,-78],[-90,-48],[0,-42],[95,-48],[50,-128]]}
+    },
+    colchao:{
+      label:"Colchões",
+      enter:"Seu colchão entra na linha.",
+      infect:"Ácaros e fungos se acumulam no colchão e pioram alergia e rinite enquanto você dorme.",
+      exit:"Colchão higienizado. Noite de sono sem espirro.",
+      work:{draw:dMattress, w:360, h:130, s:1.2,
+        clean:{main:"#FDFAF1",light:"#FFFFFF",mid:"#C9D4EC",base:"#1E3F7D"},
+        dirty:{main:"#D3C6A6",light:"#DDD1B3",mid:"#B5A684",base:"#6B5B3E"},
+        stains:[[-120,-70,26,12],[0,-62,30,13],[110,-74,22,10],[-110,-112,20,8],[40,-112,18,7]],
+        spots:[[-130,-112],[-10,-112],[-140,-66],[-60,-72],[20,-60],[100,-72],[150,-58],[-100,-48],[60,-46]]}
+    },
+    cadeira:{
+      label:"Cadeiras",
+      enter:"Sua cadeira entra na linha.",
+      infect:"Cada refeição deixa gordura e bactéria no estofado da cadeira.",
+      exit:"Cadeira com cara de loja de novo.",
+      work:{draw:dChair, w:180, h:250, s:.82,
+        clean:{main:"#D42B2B",dark:"#A81F1F",frame:"#7A4A2A"},
+        dirty:{main:"#B8A98A",dark:"#9C8D70",frame:"#5A4632"},
+        stains:[[-15,-200,22,14],[25,-160,14,10],[-40,-114,24,9],[45,-110,18,8]],
+        spots:[[-30,-222],[28,-200],[-12,-172],[34,-150],[-62,-114],[-5,-120],[58,-112],[-36,-150],[0,-232]]}
+    },
+    carro:{
+      label:"Bancos de carro",
+      enter:"Seu carro chega na linha e a gente vai direto aos bancos.",
+      zin:"Zoom no banco: é ali que a sujeira se esconde.",
+      infect:"Calor, suor e comida dentro do carro criam o ambiente perfeito para fungos e mau cheiro.",
+      zout:"Banco novo de novo.",
+      exit:"Seu carro sai limpo por dentro e valorizado na revenda.",
+      carrier:{draw:dCar, w:420, h:142, s:1.15, zoom:[32,-104],
+        clean:{main:"#D42B2B",glass:"#BFD9F2",seat:"#1E3F7D",stripe:"#E6C36A"},
+        dirty:{main:"#9C8D70",glass:"#8F8A78",seat:"#5A5040",stripe:"#7A6A4A"},
+        stains:[[-150,-60,30,10],[60,-56,40,12],[150,-70,20,9],[-60,-128,25,6]],
+        spots:[]},
+      work:{draw:dSeat, w:244, h:330, s:.68,
+        clean:{main:"#FDFAF1",accent:"#D42B2B"},
+        dirty:{main:"#B5A685",accent:"#8E6A55"},
+        stains:[[-20,-300,20,10],[10,-200,26,20],[-62,-170,16,22],[40,-90,30,14],[-72,-82,18,10]],
+        spots:[[-30,-306],[30,-298],[-70,-222],[2,-212],[62,-200],[-52,-160],[48,-150],[-82,-92],[12,-88]]}
+    }
+  };
+
+  /* ---------- peças visuais ---------- */
+  const BUG = d=>`<g class="wob" style="animation-delay:-${d.toFixed(2)}s">
+    <g fill="#4E9A33"><circle cx="0" cy="-15" r="3.6"/><circle cx="13" cy="-8" r="3.6"/><circle cx="13" cy="8" r="3.6"/><circle cx="0" cy="15" r="3.6"/><circle cx="-13" cy="8" r="3.6"/><circle cx="-13" cy="-8" r="3.6"/></g>
+    <circle r="12" fill="#6CC24A" stroke="#2F6B1F" stroke-width="2"/>
+    <ellipse cx="-4" cy="-6" rx="4" ry="2.4" fill="#B8EE90"/>
+    <circle cx="-4.5" cy="0" r="3.4" fill="#fff"/><circle cx="4.5" cy="0" r="3.4" fill="#fff"/>
+    <circle cx="-3.8" cy=".8" r="1.6" fill="${INK}"/><circle cx="5.2" cy=".8" r="1.6" fill="${INK}"/>
+    <path d="M-4 7 Q0 4.5 4 7" fill="none" stroke="#2F6B1F" stroke-width="1.8" stroke-linecap="round"/></g>`;
+  const STAR = `<path d="M0 -15 L4 -4 L15 0 L4 4 L0 15 L-4 4 L-15 0 L-4 -4 Z" fill="#E6C36A" stroke="#FFF6D6" stroke-width="1.5"/>`;
+
+  const layer=$("lineObjs"), steamG=$("lineSteam"), clipRect=$("lineClipRect"), beltPat=$("beltPat");
+  const carr=$("lineCarr"), pipe=$("linePipe"), noz=$("lineNoz"), suck=$("lineSuck");
+  const cloud=$("lineCloud"), badge=$("lineBadge"), flash=$("lineFlash");
+  const capEl=$("lineCap"), objEl=$("lineObj"), lineBox=$("line");
+  const steps=[...document.querySelectorAll("#lineSteps li")];
+  const suckPaths=[...suck.querySelectorAll("path")];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* em telas pequenas a câmera fica mais perto */
+  const fitView = ()=> svg.setAttribute("viewBox", window.innerWidth < 600 ? "90 0 780 460" : "0 0 960 460");
+  fitView(); window.addEventListener("resize", fitView);
+
+  const puffs=[];
+  for(let k=0;k<42;k++){ const c=mk("circle",{fill:"#FDFAF1"}); c.style.display="none"; steamG.appendChild(c); puffs.push(c); }
+
+  function makeObj(o, withBugs){
+    const g = mk("g");
+    const wrap = s=>`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">${s}</g>`;
+    const stains = o.stains.map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#5F5138" opacity=".6"/>`).join("");
+    const sp = o.spots.length ? [o.spots[0],o.spots[2],o.spots[4],o.spots[7]] : [[-178,-118],[182,-112],[-60,-62]];
+    const sparks = sp;
+    g.innerHTML = `<g class="l-cl">${wrap(o.draw(o.clean))}</g>`+
+      `<g class="l-dt">${wrap(o.draw(o.dirty))}${stains}</g>`+
+      `<g class="l-bg"></g>`+
+      `<g class="l-sp" opacity="0">${sparks.map(([x,y])=>`<g transform="translate(${x} ${y-10})"><g class="l-st">${STAR}</g></g>`).join("")}</g>`;
+    const obj = {g, dt:g.querySelector(".l-dt"), sp:g.querySelector(".l-sp"), stars:[...g.querySelectorAll(".l-st")], spokes:[...g.querySelectorAll(".spk")], bugs:[]};
+    if(withBugs){
+      const bg = g.querySelector(".l-bg");
+      const add=(x,y,i,mini)=>{ const e=mk("g",{class:"bug"}); e.innerHTML=BUG((i*0.17)%0.9); e.style.display="none"; bg.appendChild(e); obj.bugs.push({el:e,lx:x,ly:y,i,mini}); };
+      o.spots.forEach(([x,y],i)=>add(x,y,i,false));
+      for(let k=0;k<12;k++){ const [sx,sy]=o.spots[k%o.spots.length]; add(sx+((k*37)%54)-27, sy+((k*23)%32)-18, k, true); }
+    }
+    return obj;
+  }
+
+  function buildPhases(zoom){
+    const list=[["enter",1.4]];
+    if(zoom) list.push(["zin",1.1]);
+    list.push(["infect",2.4],["vac",2.7],["steam",2.2],["shine",1.8]);
+    if(zoom) list.push(["zout",1.1]);
+    list.push(["exit",1.25],["rest",.45]);
+    const map={}; let acc=0;
+    list.forEach(([n,d])=>{ map[n]={s:acc,d}; acc+=d; });
+    return {list,map,total:acc};
+  }
+
+  let cur=null, t=0, lastPhase=null;
+
+  function nozzleAt(tt){
+    const m=cur.ph.map, v=m.vac, st=m.steam, sh=m.shine;
+    const {L,R,Y}=cur;
+    if(tt < v.s) return {x:PARK.x,y:PARK.y};
+    if(tt < v.s+.5){ const e=ease((tt-v.s)/.5); return {x:lerp(PARK.x,L,e), y:lerp(PARK.y,Y,e)}; }
+    if(tt < v.s+v.d){ const u=(tt-v.s-.5)/(v.d-.5); return {x:lerp(L,R,u), y:Y, suck:true}; }
+    if(tt < st.s+st.d){ const u=(tt-st.s)/st.d; return {x:lerp(R,L,u), y:Y, steam:true}; }
+    if(tt < sh.s+.7){ const e=ease((tt-sh.s)/.7); return {x:lerp(L,PARK.x,e), y:lerp(Y,PARK.y,e)}; }
+    return {x:PARK.x,y:PARK.y};
+  }
+
+  function select(key){
+    const def=DEFS[key]; const w=def.work;
+    layer.innerHTML="";
+    cur={key,def,ph:buildPhases(!!def.carrier),spawn:{x:(SPAWN.x-CX)/w.s, y:(SPAWN.y-BELT)/w.s}};
+    const W=w.w*w.s, H=w.h*w.s;
+    cur.L=CX-W/2-40; cur.R=CX+W/2+40; cur.Y=BELT-H-30;
+    if(def.carrier){ cur.C=makeObj(def.carrier,false); layer.appendChild(cur.C.g); }
+    cur.W=makeObj(w,true); cur.W.dt.setAttribute("clip-path","url(#lineClip)"); layer.appendChild(cur.W.g);
+    objEl.textContent=def.label;
+    document.querySelectorAll(".svc[data-obj]").forEach(c=>{ const on=c.dataset.obj===key; c.classList.toggle("active",on); c.setAttribute("aria-pressed",on?"true":"false"); });
+    lastPhase=null;
+    t = reduceMotion ? cur.ph.map.shine.s+1.0 : 0;
+    render(t);
+  }
+
+  function render(tt){
+    const P=cur.ph, def=cur.def, w=def.work, s=w.s, car=def.carrier;
+    let n="rest", p=1;
+    for(const [name,d] of P.list){ const m=P.map[name]; if(tt < m.s+d){ n=name; p=clamp((tt-m.s)/d); break; } }
+
+    /* posição do item na esteira */
+    let ox=CX;
+    if(n==="enter") ox=-300+(CX+300)*easeOut(p);
+    else if(n==="exit") ox=CX+(1320-CX)*easeIn(p);
+    else if(n==="rest") ox=1400;
+    if(n==="enter"||n==="exit") beltPat.setAttribute("patternTransform",`translate(${(ox%28).toFixed(1)} 0)`);
+
+    const nz=nozzleAt(tt);
+
+    /* item principal (o que é limpo) */
+    let wsc=s, wop=1;
+    if(car){
+      if(n==="enter"||n==="exit"||n==="rest") wop=0;
+      else if(n==="zin"){ wop=clamp((p-.4)/.35); wsc=s*(.7+.3*easeOut(clamp((p-.4)/.6))); }
+      else if(n==="zout"){ wop=1-clamp(p/.45); wsc=s*(1+.35*p); }
+    } else if(n==="rest") wop=0;
+    cur.W.g.setAttribute("transform",`translate(${car?CX:ox} ${BELT}) scale(${wsc.toFixed(4)})`);
+    cur.W.g.style.opacity=wop;
+
+    /* carro: entra, câmera dá zoom no banco, depois volta */
+    if(car){
+      const cs=car.s, [zx,zy]=car.zoom; let tr, cop=1;
+      if(n==="zin"||n==="zout"){
+        const z = n==="zin" ? ease(p) : 1-ease(p);
+        const sc=cs*(1+2.8*z);
+        const tx=lerp(CX+zx*cs,480,z)-sc*zx, ty=lerp(BELT+zy*cs,230,z)-sc*zy;
+        tr=`translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${sc.toFixed(4)})`;
+        cop = n==="zin" ? 1-clamp((p-.45)/.35) : clamp((p-.2)/.35);
+      } else if(n==="enter"||n==="exit"){ tr=`translate(${ox} ${BELT}) scale(${cs})`; }
+      else { cop=0; tr=`translate(${CX} ${BELT}) scale(${cs})`; }
+      cur.C.g.setAttribute("transform",tr); cur.C.g.style.opacity=cop;
+      cur.C.dt.style.opacity = (n==="enter"||n==="zin") ? 1 : 0;
+      cur.C.sp.setAttribute("opacity", (n==="exit"||(n==="zout"&&p>.6)) ? 1 : 0);
+      cur.C.spokes.forEach(e=>e.setAttribute("transform",`rotate(${(ox*1.4).toFixed(1)})`));
+      cur.C.stars.forEach((e,i)=>e.setAttribute("transform",`scale(${((.6+.5*Math.abs(Math.sin(tt*4+i*1.7)))/cs).toFixed(3)})`));
+    }
+
+    /* sujeira: aparece, aumenta, e o vapor vai revelando o tecido limpo */
+    const v=P.map.vac, inf=P.map.infect;
+    let dop=0, clipW=0;
+    if(n==="enter"||n==="zin"){ dop=.5; clipW=6000; }
+    else if(n==="infect"){ dop=.5+.5*p; clipW=6000; }
+    else if(n==="vac"){ dop=1-.4*clamp(((tt-v.s)-.5)/(v.d-.5)); clipW=6000; }
+    else if(n==="steam"){ dop=.6; clipW=(nz.x-CX)/s+3000; }
+    cur.W.dt.style.opacity=dop;
+    clipRect.setAttribute("width", Math.max(0,clipW).toFixed(1));
+
+    /* bactérias: voam, se espalham e são sugadas pelo aspirador */
+    const {L,R}=cur, sp=cur.spawn;
+    for(const b of cur.W.bugs){
+      let vis=false, x=b.lx, y=b.ly, sc=(b.mini?.55:1)/s;
+      if(tt>=inf.s && tt<v.s+v.d){
+        if(!b.mini){
+          const li=inf.s+b.i*.13;
+          if(tt>=li){
+            vis=true;
+            const q=clamp((tt-li)/.55);
+            if(q<1){
+              const e=easeOut(q), cx=(sp.x+b.lx)/2, cy=Math.min(sp.y,b.ly)-130/s;
+              x=(1-e)*(1-e)*sp.x+2*(1-e)*e*cx+e*e*b.lx;
+              y=(1-e)*(1-e)*sp.y+2*(1-e)*e*cy+e*e*b.ly;
+              sc*=.6+.4*e;
+            }
+          }
+        } else {
+          const ai=inf.s+1.4+b.i*.07;
+          if(tt>=ai){ vis=true; sc*=backOut(clamp((tt-ai)/.3)); }
+        }
+        if(vis){
+          const bx=CX+b.lx*s, u=clamp((bx-L)/(R-L));
+          const tp=v.s+.5+u*(v.d-.5)-.2, q=clamp((tt-tp)/.35);
+          if(q>0){
+            const e=easeIn(q);
+            x=lerp(x,(nz.x-CX)/s,e); y=lerp(y,(nz.y+4-BELT)/s,e); sc*=1-q;
+            if(q>=1) vis=false;
+          }
+        }
+      }
+      b.el.style.display = vis ? "" : "none";
+      if(vis) b.el.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${Math.max(0,sc).toFixed(3)})`);
+    }
+
+    /* nuvem de germes que dá origem às bactérias */
+    cloud.setAttribute("opacity", n==="infect" ? (Math.sin(Math.PI*Math.min(1,p/.7))*.95).toFixed(2) : 0);
+
+    /* aspirador no trilho */
+    carr.setAttribute("transform",`translate(${nz.x.toFixed(1)} 0)`);
+    pipe.setAttribute("height", Math.max(8, nz.y-22-88).toFixed(1));
+    noz.setAttribute("transform",`translate(0 ${nz.y.toFixed(1)})`);
+    suck.setAttribute("opacity", nz.suck ? 1 : 0);
+    if(nz.suck) suckPaths.forEach(pth=>pth.style.strokeDashoffset=(-tt*90).toFixed(1));
+
+    /* fumacinha de higienização saindo do aspirador */
+    const st=P.map.steam, N=puffs.length;
+    puffs.forEach((c,k)=>{
+      const born=st.s+(k/N)*st.d*.95, a=(tt-born)/1.2;
+      if(a<0||a>1){ c.style.display="none"; return; }
+      const o=nozzleAt(born), r1=rnd(k), r2=rnd(k+77);
+      c.style.display="";
+      c.setAttribute("cx",(o.x+(r1-.5)*70+(r2-.5)*70*a).toFixed(1));
+      c.setAttribute("cy",(o.y+8+85*easeOut(Math.min(1,a*1.8))-55*a).toFixed(1));
+      c.setAttribute("r",(8+22*a).toFixed(1));
+      c.setAttribute("opacity",(.85*(1-a)*Math.min(1,a*6)).toFixed(2));
+    });
+
+    /* brilho final */
+    const shineOn=(n==="shine"&&p>.2)||(!car&&n==="exit");
+    cur.W.sp.setAttribute("opacity", shineOn?1:0);
+    cur.W.stars.forEach((e,i)=>e.setAttribute("transform",`scale(${((.6+.5*Math.abs(Math.sin(tt*4+i*1.7)))/s).toFixed(3)})`));
+
+    /* selo "Higienizado" */
+    let bop=0, bsc=1, bx=ox, by=BELT-w.h*s-42;
+    if(n==="shine"){ const q=clamp((p-.35)/.3); bop=q>0?1:0; bsc=backOut(q); bx=CX; }
+    else if(n==="exit"){ bop=1; if(car){ by=BELT-car.h*car.s-42; bsc=backOut(clamp(p/.25)); } }
+    badge.setAttribute("opacity",bop);
+    badge.setAttribute("transform",`translate(${bx.toFixed(1)} ${by.toFixed(1)}) scale(${Math.max(0,bsc).toFixed(3)})`);
+
+    /* clarão da câmera no zoom */
+    flash.setAttribute("opacity", (n==="zin"||n==="zout") ? (.6*Math.sin(Math.PI*p)).toFixed(2) : 0);
+
+    /* etapas e legenda */
+    if(n!==lastPhase){
+      lastPhase=n;
+      capEl.textContent = def[n] || ({
+        enter:def.enter, zin:def.enter,
+        vac:"A extração profissional puxa a sujeira de dentro do tecido, não só da superfície.",
+        steam:"A higienização elimina germes e odores sem agredir o tecido.",
+        shine:"Limpo, cheiroso e liberado para usar no mesmo dia.",
+        zout:def.exit, rest:def.exit
+      })[n];
+      const idx = {infect:0,vac:1,steam:2,shine:3,zout:3,exit:4,rest:4}[n] ?? -1;
+      steps.forEach((li,i)=>{ li.classList.toggle("on",i===idx); li.classList.toggle("done",i<idx); });
+    }
+  }
+
+  /* loop: só anima quando a esteira está visível na tela */
+  let running=false, last=0, raf=0;
+  function frame(now){
+    if(!running) return;
+    const dt=Math.min(.05,(now-last)/1000); last=now;
+    t+=dt; if(t>cur.ph.total) t=0;
+    render(t); raf=requestAnimationFrame(frame);
+  }
+  const start=()=>{ if(running||reduceMotion) return; running=true; last=performance.now(); raf=requestAnimationFrame(frame); };
+  const stop=()=>{ running=false; cancelAnimationFrame(raf); };
+  new IntersectionObserver(es=>{ es[0].isIntersecting ? start() : stop(); },{threshold:.15}).observe(svg);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){ stop(); return; }
+    const r=svg.getBoundingClientRect(); if(r.bottom>0&&r.top<window.innerHeight) start();
+  });
+
+  /* cards escolhem o item; o link "Pedir orçamento" continua indo pro WhatsApp */
+  document.querySelectorAll(".svc[data-obj]").forEach(card=>{
+    const pick=()=>{
+      select(card.dataset.obj);
+      const r=lineBox.getBoundingClientRect();
+      if(r.top<80||r.bottom>window.innerHeight) lineBox.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});
+    };
+    card.addEventListener("click",e=>{ if(e.target.closest(".go")) return; pick(); });
+    card.addEventListener("keydown",e=>{ if(e.target!==card) return; if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } });
+  });
+
+  /* tocar numa etapa pula a animação para ela */
+  steps.forEach(li=>li.addEventListener("click",()=>{ const m=cur.ph.map[li.dataset.step]; if(m){ t=m.s+.01; render(t); } }));
+
+  select("sofa");
+})();
+
 </script>
 </body>
 </html>
